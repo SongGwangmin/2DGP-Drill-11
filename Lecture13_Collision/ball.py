@@ -40,3 +40,5 @@ class Ball:
             self.stopped = True
             self.xv = 0
             self.yv = 0
+        elif group == 'ball:zombie':
+            game_world.remove_object(self)
