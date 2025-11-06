@@ -10,4 +10,11 @@ class Grass:
     def draw(self):
         self.image.draw(400, 30)
         self.image.draw(1200, 30)
+        draw_rectangle(*self.get_bb())
 
+    def get_bb(self):
+        return 0, 0, 1600, 60
+
+    def handle_collision(self, group, other):
+        if group == 'grass:ball':
+            pass  # 잔디는 충돌처리할게 없음

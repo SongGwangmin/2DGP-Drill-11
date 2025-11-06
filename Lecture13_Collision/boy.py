@@ -170,10 +170,24 @@ class Boy:
     def draw(self):
         self.state_machine.draw()
         self.font.draw(self.x-10, self.y + 50, f'{self.ball_count:02d}', (255, 255, 0))
+        draw_rectangle(*self.get_bb()) # get_bb는 4개짜리 튜플 하나를 반환하므로 *를 이용해 풀어헤침
 
     def fire_ball(self):
         if self.ball_count > 0:
             self.ball_count -= 1
-            ball = Ball(self.x+self.face_dir*40, self.y+100, self.face_dir * 15)
+            ball = Ball(self.x+self.face_dir*40, self.y+100, self.face_dir * 15) # 거리 띄운 이유 - 생성되자마자 충돌흡수 안되게 하려고
             game_world.add_object(ball, 1)
+            game_world.add_collision_pair('grass:ball', None, ball) # 잔디는 초기화할때 달아주면됨
+            game_world.add_collision_pair('boy:ball', None, ball)
+
+    def get_bb(self):
+        return self.x - 20, self.y - 40, self.x+20, self.y + 40
+
+    def handle_collision(self, group, other):
+        if group == 'boy:ball':
+            self.ball_count += 1 # 자기 할 일만 한다 - 공 없애는건 공이해야하고 소년은 월권임
+
+
+
+
 

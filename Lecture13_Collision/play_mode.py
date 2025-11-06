@@ -26,13 +26,26 @@ def init():
 
     grass = Grass()
     game_world.add_object(grass, 0)
+    game_world.add_collision_pair('grass:ball', grass, None) # 잔디 등록
 
     boy = Boy()
     game_world.add_object(boy, 1)
 
+    # add balls
+    global balls
+    balls = [Ball(random.randint(200,1600), 60, 0) for i in range(20)]
+    game_world.add_objects(balls, 1)
+
+    game_world.add_collision_pair('boy:ball', boy, None) # none도 객체다
+    for ball in balls:
+        game_world.add_collision_pair('boy:ball', None, ball)
+
 
 def update():
     game_world.update()
+    game_world.hendle_collision()
+
+
 
 
 def draw():
