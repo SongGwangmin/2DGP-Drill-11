@@ -27,8 +27,9 @@ def init():
     zombies = [Zombie() for i in range(4)]
     game_world.add_objects(zombies, 1)
 
-
-
+    for zombie in zombies:
+        game_world.add_collision_pair('boy:zombie', None, zombie)
+        game_world.add_collision_pair('ball:zombie', None, zombie)
      # add grass
 
     grass = Grass()
@@ -46,6 +47,7 @@ def init():
     game_world.add_collision_pair('boy:ball', boy, None) # none도 객체다
     for ball in balls:
         game_world.add_collision_pair('boy:ball', None, ball)
+        game_world.add_collision_pair('ball:zombie', ball, None)
 
 
 def update():
