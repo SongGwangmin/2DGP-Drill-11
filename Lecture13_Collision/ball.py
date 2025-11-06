@@ -40,5 +40,8 @@ class Ball:
             self.stopped = True
             self.xv = 0
             self.yv = 0
+            if self in game_world.collision_pairs['ball:zombie'][0]:
+                game_world.collision_pairs['ball:zombie'][0].remove(self)
         elif group == 'ball:zombie':
-            game_world.remove_object(self)
+             game_world.remove_object(self)
+
