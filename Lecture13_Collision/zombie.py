@@ -53,9 +53,9 @@ class Zombie:
 
     def draw(self):
         if self.dir < 0:
-            Zombie.images['Walk'][int(self.frame)].composite_draw(0, 'h', self.x, self.y, 200, 200)
+            Zombie.images['Walk'][int(self.frame)].composite_draw(0, 'h', self.x, self.y, self.size * 2, self.size * 2)
         else:
-            Zombie.images['Walk'][int(self.frame)].draw(self.x, self.y, 200, 200)
+            Zombie.images['Walk'][int(self.frame)].draw(self.x, self.y, self.size * 2, self.size * 2)
         draw_rectangle(*self.get_bb())
 
     def handle_event(self, event):
@@ -65,6 +65,7 @@ class Zombie:
         if group == 'ball:zombie':
             if self.count > 0:
                 self.count -= 1
+                self.size -= 50
             else:
                 game_world.remove_object(self)
         elif group == 'boy:zombie':
