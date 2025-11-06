@@ -187,7 +187,8 @@ class Boy:
     def handle_collision(self, group, other):
         if group == 'boy:ball':
             self.ball_count += 1 # 자기 할 일만 한다 - 공 없애는건 공이해야하고 소년은 월권임
-
+        elif group == 'boy:zombie':
+            game_framework.quit()
 
 
 
