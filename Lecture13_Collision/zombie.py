@@ -34,10 +34,11 @@ class Zombie:
         self.frame = random.randint(0, 9)
         self.dir = random.choice([-1,1])
         self.count = 1
+        self.size = 100
 
 
     def get_bb(self):
-        return self.x - 100, self.y - 100, self.x + 100, self.y + 100
+        return self.x - self.size, self.y - self.size, self.x + self.size, self.y + self.size
 
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
@@ -62,6 +63,9 @@ class Zombie:
 
     def handle_collision(self, group, other):
         if group == 'ball:zombie':
-            game_world.remove_object(self)
+            if self.count > 0:
+                self.count -= 1
+            else:
+                game_world.remove_object(self)
         elif group == 'boy:zombie':
             pass
